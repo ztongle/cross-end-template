@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import Header from './Header';
@@ -18,12 +18,12 @@ const mockInnerWidth = (width: number) => {
 
 describe('Header 组件', () => {
   beforeEach(() => {
-    vi.spyOn(window, 'addEventListener');
-    vi.spyOn(window, 'removeEventListener');
+    jest.spyOn(window, 'addEventListener');
+    jest.spyOn(window, 'removeEventListener');
   });
 
   afterEach(() => {
-    vi.restoreAllMocks();
+    jest.restoreAllMocks();
   });
 
   describe('PC 端渲染', () => {
@@ -72,7 +72,7 @@ describe('Header 组件', () => {
 
   it('应该调用 onDrawerToggle 回调', () => {
     mockInnerWidth(375);
-    const mockCallback = vi.fn();
+    const mockCallback = jest.fn();
     renderWithRouter(<Header onDrawerToggle={mockCallback} />);
     
     const menuButton = screen.getByLabelText('菜单');

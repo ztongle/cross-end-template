@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals';
 import {
   formatDate,
   formatNumber,
@@ -45,34 +45,34 @@ describe('helpers 工具函数', () => {
 
   describe('debounce', () => {
     beforeEach(() => {
-      vi.useFakeTimers();
+      jest.useFakeTimers();
     });
 
     afterEach(() => {
-      vi.useRealTimers();
+      jest.useRealTimers();
     });
 
     it('应该延迟执行函数', () => {
-      const func = vi.fn();
+      const func = jest.fn();
       const debouncedFunc = debounce(func, 100);
       
       debouncedFunc();
       expect(func).not.toHaveBeenCalled();
       
-      vi.advanceTimersByTime(100);
+      jest.advanceTimersByTime(100);
       expect(func).toHaveBeenCalledTimes(1);
     });
 
     it('应该只执行最后一次调用', () => {
-      const func = vi.fn();
+      const func = jest.fn();
       const debouncedFunc = debounce(func, 100);
       
       debouncedFunc();
-      vi.advanceTimersByTime(50);
+      jest.advanceTimersByTime(50);
       debouncedFunc();
-      vi.advanceTimersByTime(50);
+      jest.advanceTimersByTime(50);
       debouncedFunc();
-      vi.advanceTimersByTime(100);
+      jest.advanceTimersByTime(100);
       
       expect(func).toHaveBeenCalledTimes(1);
     });
@@ -80,15 +80,15 @@ describe('helpers 工具函数', () => {
 
   describe('throttle', () => {
     beforeEach(() => {
-      vi.useFakeTimers();
+      jest.useFakeTimers();
     });
 
     afterEach(() => {
-      vi.useRealTimers();
+      jest.useRealTimers();
     });
 
     it('应该限制函数执行频率', () => {
-      const func = vi.fn();
+      const func = jest.fn();
       const throttledFunc = throttle(func, 100);
       
       throttledFunc();
@@ -97,7 +97,7 @@ describe('helpers 工具函数', () => {
       throttledFunc();
       expect(func).toHaveBeenCalledTimes(1); // 节流中，不执行
       
-      vi.advanceTimersByTime(100);
+      jest.advanceTimersByTime(100);
       throttledFunc();
       expect(func).toHaveBeenCalledTimes(2);
     });

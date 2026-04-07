@@ -34,7 +34,7 @@ export const handlers = [
   // 更新用户
   http.patch('/api/users/:id', async ({ params, request }) => {
     const { id } = params;
-    const body = await request.json();
+    const body = await request.json() as Record<string, unknown>;
     return HttpResponse.json({
       id,
       ...body,

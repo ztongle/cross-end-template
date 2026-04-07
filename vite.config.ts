@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import path from 'path';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -22,30 +23,29 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: true,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom', 'react-router-dom'],
-          utils: ['zustand', 'lucide-react'],
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor',
+              test: (id) => {
+                return (
+                  id.includes('react') ||
+                  id.includes('react-dom)') ||
+                  id.includes('react-router-dom')
+                );
+              },
+            },
+            {
+              name: 'utils',
+              test: (id) => {
+                return id.includes('zustand') || id.includes('lucide-react');
+              },
+            },
+          ],
         },
       },
-    },
-  },
-  test: {
-    globals: true,
-    environment: 'jsdom',
-    setupFiles: ['./src/test/setup.ts'],
-    include: ['src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
-    coverage: {
-      provider: 'v8',
-      reporter: ['text', 'json', 'html'],
-      exclude: [
-        'node_modules/',
-        'src/test/',
-        '**/*.d.ts',
-        '**/*.config.*',
-        'virtual:',
-      ],
     },
   },
 });

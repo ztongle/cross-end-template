@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, jest } from '@jest/globals';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Button from './Button';
@@ -42,7 +42,7 @@ describe('Button 组件', () => {
   describe('交互', () => {
     it('应该响应点击事件', async () => {
       const user = userEvent.setup();
-      const handleClick = vi.fn();
+      const handleClick = jest.fn();
       render(<Button onClick={handleClick}>点击</Button>);
       
       await user.click(screen.getByRole('button'));
@@ -51,7 +51,7 @@ describe('Button 组件', () => {
 
     it('禁用状态下不应该响应点击', async () => {
       const user = userEvent.setup();
-      const handleClick = vi.fn();
+      const handleClick = jest.fn();
       render(<Button disabled onClick={handleClick}>禁用</Button>);
       
       await user.click(screen.getByRole('button'));

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals';
 import { renderHook } from '@testing-library/react';
 import { useDeviceDetect } from './useDeviceDetect';
 
@@ -13,12 +13,12 @@ const mockMatchMedia = (width: number) => {
 
 describe('useDeviceDetect', () => {
   beforeEach(() => {
-    vi.spyOn(window, 'addEventListener');
-    vi.spyOn(window, 'removeEventListener');
+    jest.spyOn(window, 'addEventListener');
+    jest.spyOn(window, 'removeEventListener');
   });
 
   afterEach(() => {
-    vi.restoreAllMocks();
+    jest.restoreAllMocks();
   });
 
   it('应该返回 mobile 当窗口宽度 < 768px', () => {
